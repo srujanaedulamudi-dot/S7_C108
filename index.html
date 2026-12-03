@@ -1,48 +1,46 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>NETRA Robot Monitoring System</title>
-
-    <!-- External CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRA - Robot Control System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER / NAVIGATION BAR -->
-    <header class="topbar">
+    <!-- NAVBAR -->
+    <header class="navbar">
 
-        <div class="brand">
-            <div class="brand-logo">N</div>
+        <div class="logo-section">
+            <span class="small-logo">@g</span>
 
-            <div>
+            <div class="logo-box">N</div>
+
+            <div class="logo-text">
                 <h1>NETRA</h1>
-                <p>ROBOT MISSION CONTROL</p>
+                <p>ROBOT CONTROL SYSTEM</p>
             </div>
         </div>
 
-        <nav>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#fleet">Fleet</a>
-            <a href="#telemetry">Telemetry</a>
-            <a href="#alerts">Alerts</a>
+        <nav class="navigation">
+            <a href="#">Dashboard</a>
+            <a href="#">Fleet</a>
+            <a href="#">Telemetry</a>
+            <a href="#">Alerts</a>
         </nav>
 
-        <div class="header-right">
-            <span class="online-dot"></span>
-            <strong id="clock">
-                SYSTEM ONLINE --:--:--
-            </strong>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <span>SYSTEM ONLINE</span>
         </div>
 
-        <button id="dispatch-open" type="button">
+        <div class="clock" id="clock">
+            11:14:58 AM
+        </div>
+
+        <button class="dispatch-btn" onclick="dispatchMission()">
             + Dispatch Mission
         </button>
 
@@ -50,92 +48,90 @@
 
 
     <!-- MAIN CONTENT -->
-    <main class="page">
+    <main class="container">
 
-        <!-- KPI SECTION -->
-        <section class="kpi-grid">
+        <!-- ROVER STATUS CARD -->
+        <section class="rover-card">
 
-            <article class="kpi-card">
-                <span>ROVERS ONLINE</span>
-                <h2 id="online-count">6 / 6</h2>
-                <p>Active rover units</p>
-            </article>
+            <h4>ROVERS ONLINE</h4>
 
-        </section>
+            <h2>6/6</h2>
 
-
-        <!-- FLEET OVERVIEW HEADING -->
-        <section id="dashboard" class="section-heading">
-
-            <div>
-                <h2>Fleet Overview</h2>
-                <p>Monitor all campus rover activities.</p>
-            </div>
-
-            <span class="live-tag">
-                ● LIVE MONITORING
-            </span>
+            <p>Active rover units</p>
 
         </section>
 
 
-        <!-- FLEET MANAGEMENT PANEL -->
-        <section class="panel" id="fleet">
+        <!-- FLEET OVERVIEW -->
+        <section class="overview">
 
-            <!-- PANEL TITLE -->
-            <div class="panel-title">
+            <div class="overview-heading">
 
                 <div>
-                    <h2>Fleet Management</h2>
-                    <p>Campus rover information</p>
+                    <h2>Fleet Overview</h2>
+                    <p>Monitor all campus rover activities.</p>
                 </div>
 
-                <!-- SEARCH BOX -->
-                <input
-                    type="search"
-                    id="rover-search"
-                    placeholder="Search rover or zone..."
-                >
+                <div class="live-badge">
+                    <span class="live-dot"></span>
+                    LIVE MONITORING
+                </div>
 
             </div>
 
 
-            <!-- FLEET TABLE -->
-            <div class="table-container">
+            <!-- FLEET MANAGEMENT -->
+            <div class="fleet-card">
 
-                <table>
+                <div class="fleet-header">
 
-                    <thead>
-                        <tr>
-                            <th>Rover ID</th>
-                            <th>Zone</th>
-                            <th>Status</th>
-                            <th>Battery</th>
-                            <th>Temperature</th>
-                            <th>Sonar Distance</th>
-                            <th>Speed</th>
-                        </tr>
-                    </thead>
+                    <div>
+                        <h3>Fleet Management</h3>
+                        <p>Campus rover information</p>
+                    </div>
 
-                    <!-- JavaScript adds table rows here -->
-                    <tbody id="fleet-body"></tbody>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search rover or zone..."
+                        onkeyup="searchRovers()"
+                    >
 
-                </table>
+                </div>
+
+
+                <!-- TABLE -->
+                <div class="table-container">
+
+                    <table id="roverTable">
+
+                        <thead>
+                            <tr>
+                                <th>Rover ID</th>
+                                <th>Zone</th>
+                                <th>Status</th>
+                                <th>Battery</th>
+                                <th>Temperature</th>
+                                <th>Sonar Distance</th>
+                                <th>Speed</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="roverData">
+                            <!-- Rover information can be added here -->
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             </div>
-
-            <!-- TABLE NOTE -->
-            <p class="table-note">
-                Select a rover row to view its sensor readings
-                and telemetry history.
-            </p>
 
         </section>
 
     </main>
 
 
-    <!-- EXTERNAL JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>

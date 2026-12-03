@@ -1,171 +1,393 @@
+
+/* GENERAL RESET */
 * {
-    box-sizing:  border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-html {
-    scroll-behavior: smooth;
-}
+
 body {
-    background: #08111f;
-    color: #edf4ff;
-    font-family:Arial, sans-serif;
-    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #081222;
+    color: #f1f5fc;
 }
-button {
-    background: #287ee8;
-    background: 0;
-    color:white;
-    padding:12px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 100px;
+    background-color: #112137;
+    border-bottom: 1px solid #263c58;
+
+    display: flex;
+    align-items: center;
+    padding: 0 32px 0 54px;
+    gap: 22px;
 }
-button:hover {
-    background: #1765c3;
-}
-.brand {
+
+
+/* LOGO SECTION */
+.logo-section {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-.brand-logo {
-    background: #287ee8;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 23px;
+
+.small-logo {
+    font-size: 17px;
     font-weight: bold;
+    color: #dce9fa;
+    margin-right: 0;
 }
-.brand h1 {
-    color: #54a5ff;
-    letter-spacing: 3px;
+
+.logo-box {
+    width: 51px;
+    height: 54px;
+    background-color: #287de5;
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
 }
-.brand p {
+
+.logo-text h1 {
+    font-size: 33px;
+    letter-spacing: 4px;
+    color: #4294f5;
+}
+
+.logo-text p {
     font-size: 9px;
-    color: #91a8c5;
+    color: #a4b6cc;
+    margin-top: 1px;
 }
-.topbar {
-    min-height: 82px;
+
+
+/* NAVIGATION */
+.navigation {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 15px 4%;
-    background: #111f34;
-    border-bottom: 1px solid #2a3d59;
+    gap: 24px;
+    margin-left: auto;
+    margin-right: auto;
 }
-nav {
-    display: flex;
-    gap: 20px;
-}
-nav a {
-    color: #9ad220;
+
+.navigation a {
+    color: #b7c5d8;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
+    transition: 0.3s;
 }
-nav a:hover {
-    color: #54a5ff;
+
+.navigation a:hover {
+    color: #4294f5;
 }
-.header-right {
+
+
+/* SYSTEM STATUS */
+.system-status {
     display: flex;
-    align-items:center;
-    gap:8px;
-    color:#8f1370;
-    font-size: 11px;
-}
-.online-dot {
-    width: 9px;
-    height: 9px;
-    background: #cd77e2;
-    border-radius: 50%;
-}
-.section-heading {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-}
-.section-heading h2 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-.section-heading p {
-    color: #91a8c5;
-}
-.live-tag {
-    color: #39d6a0;
-    background: #12382f;
-    padding: 9px 13px;
-    border-radius: 20px;
+    gap: 9px;
+
+    color: #22c99b;
     font-size: 11px;
+    font-weight: bold;
     white-space: nowrap;
 }
-.panel {
-    padding: 22px;
-    margin-bottom: 20px;
-    min-width: 0;
+
+.status-dot,
+.live-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #27d5a1;
+    border-radius: 50%;
 }
-.panel-title {
+
+.clock {
+    color: #e1e9f5;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin: 0 12px 0 0;
+}
+
+
+/* DISPATCH BUTTON */
+.dispatch-btn {
+    background-color: #287de5;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 14px 23px;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.dispatch-btn:hover {
+    background-color: #1768c9;
+    transform: translateY(-2px);
+}
+
+
+/* MAIN CONTAINER */
+.container {
+    padding: 36px 4.8%;
+}
+
+
+/* ROVER CARD */
+.rover-card {
+    width: 313px;
+    height: 142px;
+
+    background-color: #15273f;
+    border: 1px solid #29415f;
+    border-radius: 13px;
+
+    padding: 28px 23px;
+}
+
+.rover-card h4 {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #91a9c8;
+    margin-bottom: 15px;
+}
+
+.rover-card h2 {
+    font-size: 30px;
+    color: #4294f5;
+    margin-bottom: 7px;
+}
+
+.rover-card p {
+    font-size: 13px;
+    color: #a5b8d1;
+}
+
+
+/* FLEET OVERVIEW */
+.overview {
+    margin-top: 31px;
+}
+
+.overview-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
     margin-bottom: 20px;
 }
-.panel-title h2, .panel h2 {
+
+.overview-heading h2 {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.overview-heading p {
+    font-size: 16px;
+    color: #9eb3ce;
+}
+
+
+/* LIVE MONITORING BADGE */
+.live-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: #103d37;
+    color: #26d2a1;
+
+    padding: 10px 15px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+}
+
+
+/* FLEET MANAGEMENT CARD */
+.fleet-card {
+    width: 100%;
+    min-height: 155px;
+
+    background-color: #15273f;
+    border: 1px solid #29415f;
+    border-radius: 13px;
+
+    padding: 25px 23px 23px;
+}
+
+
+/* FLEET HEADER */
+.fleet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.fleet-header h3 {
     font-size: 17px;
     margin-bottom: 7px;
 }
-.panel-title p {
-    color: #91a8c5;
-    font-size: 12px;
+
+.fleet-header p {
+    font-size: 13px;
+    color: #9eb3ce;
 }
-#rover-search, .metric-heading select {
-    background: #0b1627;
-    border: 1px solid #2a4262;
+
+
+/* SEARCH BOX */
+.fleet-header input {
+    width: 202px;
+    height: 39px;
+
+    background-color: #0b182a;
+    border: 1px solid #30445f;
+    border-radius: 8px;
+
+    padding: 0 12px;
     color: white;
-    padding: 10px;
-    border-radius: 7px;
+    font-size: 13px;
+
+    outline: none;
 }
+
+.fleet-header input::placeholder {
+    color: #728198;
+}
+
+.fleet-header input:focus {
+    border-color: #398df0;
+}
+
+
+/* TABLE */
 .table-container {
     width: 100%;
     overflow-x: auto;
 }
+
 table {
     width: 100%;
-    min-width: 850px;
     border-collapse: collapse;
-}
-th, td {
-    padding: 14px 12px;
-    border-bottom: 1px solid #2a4262;
     text-align: left;
-    font-size: 12px;
 }
-th {
-    color: #91a8c5;
-    font-size: 10px;
+
+thead th {
+    color: #8fa8c9;
+    font-size: 11px;
     letter-spacing: 1px;
-}
-td {
-    color: #dce8f8;
-}
-tbody tr {
-    cursor: pointer;
-}
-tbody tr:hover {
-    background: #1b304b;
-}
-tbody tr.selected-row {
-    background: #254568;
-    outline: 1px solid #438cff;
-}
-tbody td:nth-child(3) {
-    color: #39d6a0;
     font-weight: bold;
+
+    padding: 10px 12px 14px;
+    border-bottom: 1px solid #30445f;
+    white-space: nowrap;
 }
-.table-note, .metric-note {
-    color: #91a8c5;
-    font-size: 12px;
-    margin-top: 12px;
+
+tbody td {
+    color: #c1d0e3;
+    font-size: 13px;
+    padding: 14px 12px;
+    border-bottom: 1px solid #263c58;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 900px) {
+
+    .navbar {
+        height: auto;
+        padding: 18px;
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin: 12px 0;
+    }
+
+    .system-status {
+        margin-left: auto;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .logo-text h1 {
+        font-size: 25px;
+    }
+
+    .logo-box {
+        width: 43px;
+        height: 45px;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .dispatch-btn {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+    }
+
+    .rover-card {
+        width: 100%;
+    }
+
+    .overview-heading {
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .overview-heading h2 {
+        font-size: 23px;
+    }
+
+    .fleet-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .fleet-header input {
+        width: 100%;
+    }
+
 }

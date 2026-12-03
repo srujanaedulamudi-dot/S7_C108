@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fc;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b70;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        select {
+            padding: 10px;
+            margin: 10px 0;
+            width: 200px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #263b70;
+            color: white;
+        }
+
+        .result {
+            background: #e8f0ff;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Online Course Enrollment Management</h1>
+
+    <h3>Select Department:</h3>
+
+    <select id="department" onchange="displayRecords()">
+        <option value="All">All Departments</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <h3>Student Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Course</th>
+                <th>Department</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <div class="result">
+        <h3>Enrollment Details</h3>
+
+        <p id="selectedDepartment"></p>
+        <p id="studentNames"></p>
+        <p id="javascriptStudents"></p>
+        <p id="totalEnrolled"></p>
+    </div>
+
+</div>
+
+<script>
+
+// (a) Array of Objects Creation
+
+const enrollments = [
+    {
+        studentName: "Arun",
+        rollNumber: "101",
+        courseName: "JavaScript",
+        department: "CSE",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Priya",
+        rollNumber: "102",
+        courseName: "React JS",
+        department: "CSE",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Kumar",
+        rollNumber: "103",
+        courseName: "JavaScript",
+        department: "CSE",
+        status: "Pending"
+    },
+    {
+        studentName: "Divya",
+        rollNumber: "104",
+        courseName: "Python",
+        department: "IT",
+        status: "Enrolled"
+    },
+    {
+        studentName: "Ravi",
+        rollNumber: "105",
+        courseName: "Python",
+        department: "IT",
+        status: "Enrolled"
+    }
+];
+
+// (b) Array Methods and (c) Dynamic Output
+
+function displayRecords() {
+
+    // Get selected department
+    const department =
+        document.getElementById("department").value;
+
+    // Using filter() to retrieve department students
+    const filteredStudents = enrollments.filter(student =>
+        department === "All" ||
+        student.department === department
+    );
+
+    // Display student records dynamically
+    let tableContent = "";
+
+    filteredStudents.forEach(student => {
+        tableContent += `
+            <tr>
+                <td>${student.studentName}</td>
+                <td>${student.rollNumber}</td>
+                <td>${student.courseName}</td>
+                <td>${student.department}</td>
+                <td>${student.status}</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("studentTable").innerHTML =
+        tableContent;
+
+    // Display selected department
+    document.getElementById("selectedDepartment").innerHTML =
+        "Selected Department: " + department;
+
+    // Using map() to retrieve JavaScript student names
+    const jsStudents = filteredStudents
+        .filter(student => student.courseName === "JavaScript")
+        .map(student => student.studentName);
+
+    document.getElementById("javascriptStudents").innerHTML =
+        "JavaScript Students: " +
+        (jsStudents.length ? jsStudents.join(", ") : "None");
+
+    // Display all student names in selected department
+    const names = filteredStudents.map(student =>
+        student.studentName
+    );
+
+    document.getElementById("studentNames").innerHTML =
+        "Students: " +
+        (names.length ? names.join(", ") : "None");
+
+    // Using reduce() to count enrolled JavaScript students
+    const total = filteredStudents.reduce((count, student) => {
+        return count +
+            (student.courseName === "JavaScript" &&
+             student.status === "Enrolled" ? 1 : 0);
+    }, 0);
+
+    document.getElementById("totalEnrolled").innerHTML =
+        "Total Enrolled in JavaScript: " + total;
+}
+
+// Display records when page loads
+displayRecords();
+
+</script>
+
+</body>
+</html>
