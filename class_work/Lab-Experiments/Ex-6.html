@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Delivery System</title>
+
+    <!-- CSS STYLE -->
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #e65c00;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #e65c00;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #bd4800;
+        }
+
+        .restaurant-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .restaurant-card {
+            background-color: #fff3e8;
+            border: 1px solid #ffd1ad;
+            padding: 18px;
+            width: 220px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .restaurant-card h3 {
+            color: #d35400;
+        }
+
+        .restaurant-card p {
+            font-size: 15px;
+            color: #333;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Online Food Delivery System</h1>
+
+        <p>Explore Available Restaurants</p>
+
+        <!-- Load Restaurants Button -->
+        <button onclick="loadRestaurants()">
+            Load Restaurants
+        </button>
+
+        <!-- Display Restaurant Details -->
+        <div id="restaurantList" class="restaurant-list">
+
+            <h3>Click the button to load restaurants</h3>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT SCRIPT -->
+    <script>
+
+        // JSON DATA (Array of Restaurant Objects)
+
+        const restaurants = [
+            {
+                name: "Spice Garden",
+                category: "South Indian",
+                location: "Vijayawada"
+            },
+            {
+                name: "Food Palace",
+                category: "North Indian",
+                location: "Hyderabad"
+            },
+            {
+                name: "Pizza Corner",
+                category: "Fast Food",
+                location: "Coimbatore"
+            },
+            {
+                name: "Tasty Bites",
+                category: "Chinese",
+                location: "Chennai"
+            },
+            {
+                name: "Green Leaf",
+                category: "Vegetarian",
+                location: "Madurai"
+            }
+        ];
+
+        // Async Function to Load Restaurants
+
+        async function loadRestaurants() {
+
+            try {
+
+                // Simulate fetching JSON data asynchronously
+                const response = await Promise.resolve(restaurants);
+
+                // Get restaurant display section
+                const restaurantList =
+                    document.getElementById("restaurantList");
+
+                // Clear previous content
+                restaurantList.innerHTML = "";
+
+                // Display restaurant details dynamically
+                response.forEach(restaurant => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "restaurant-card";
+
+                    card.innerHTML = `
+                        <h3>${restaurant.name}</h3>
+
+                        <p>
+                            <b>Food Category:</b>
+                            ${restaurant.category}
+                        </p>
+
+                        <p>
+                            <b>Location:</b>
+                            ${restaurant.location}
+                        </p>
+                    `;
+
+                    // Add card to webpage
+                    restaurantList.appendChild(card);
+
+                });
+
+            }
+
+            catch (error) {
+
+                document.getElementById("restaurantList").innerHTML =
+                    "<p>Unable to load restaurant details. Please try again.</p>";
+
+                console.error("Error:", error);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
