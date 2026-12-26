@@ -7,132 +7,136 @@
     <title>NETRA - Robot Control System</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
+    <div class="container">
 
-        <div class="logo-section">
-            <span class="small-logo">@g</span>
-
-            <div class="logo-box">N</div>
-
-            <div class="logo-text">
-                <h1>NETRA</h1>
-                <p>ROBOT CONTROL SYSTEM</p>
-            </div>
-        </div>
-
-        <nav class="navigation">
-            <a href="#">Dashboard</a>
-            <a href="#">Fleet</a>
-            <a href="#">Telemetry</a>
-            <a href="#">Alerts</a>
-        </nav>
-
-        <div class="system-status">
-            <span class="status-dot"></span>
-            <span>SYSTEM ONLINE</span>
-        </div>
-
-        <div class="clock" id="clock">
-            11:14:58 AM
-        </div>
-
-        <button class="dispatch-btn" onclick="dispatchMission()">
-            + Dispatch Mission
-        </button>
-
-    </header>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="container">
-
-        <!-- ROVER STATUS CARD -->
-        <section class="rover-card">
-
-            <h4>ROVERS ONLINE</h4>
-
-            <h2>6/6</h2>
-
-            <p>Active rover units</p>
-
-        </section>
-
-
-        <!-- FLEET OVERVIEW -->
-        <section class="overview">
-
-            <div class="overview-heading">
-
+        <!-- HEADER -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo">N</div>
                 <div>
-                    <h2>Fleet Overview</h2>
-                    <p>Monitor all campus rover activities.</p>
+                    <h1>NETRA</h1>
+                    <p>ROBOT CONTROL SYSTEM</p>
                 </div>
-
-                <div class="live-badge">
-                    <span class="live-dot"></span>
-                    LIVE MONITORING
-                </div>
-
             </div>
 
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#fleet">Fleet</a>
+                <a href="#telemetry">Telemetry</a>
+                <a href="#alerts">Alerts</a>
+            </nav>
 
-            <!-- FLEET MANAGEMENT -->
-            <div class="fleet-card">
+            <div class="system">
+                <span class="online-dot"></span>
+                SYSTEM ONLINE
+            </div>
 
-                <div class="fleet-header">
+            <div id="clock">00:00:00 AM</div>
 
+            <button class="dispatch" onclick="dispatchMission()">
+                + Dispatch Mission
+            </button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <main id="dashboard">
+
+            <!-- SUMMARY CARDS -->
+            <section class="cards">
+
+                <div class="card">
+                    <h4>ROVERS ONLINE</h4>
+                    <h2 id="onlineCount">6/6</h2>
+                    <p>Active rover units</p>
+                </div>
+
+                <div class="card">
+                    <h4>AVERAGE BATTERY</h4>
+                    <h2 id="averageBattery">76%</h2>
+                    <p>Fleet charge level</p>
+                </div>
+
+                <div class="card">
+                    <h4>TOTAL DISTANCE</h4>
+                    <h2>13.6 km</h2>
+                    <p>Combined distance covered</p>
+                </div>
+
+            </section>
+
+            <!-- FLEET SECTION -->
+            <section class="fleet-section" id="fleet">
+
+                <div class="fleet-heading">
                     <div>
-                        <h3>Fleet Management</h3>
-                        <p>Campus rover information</p>
+                        <h2>Fleet Overview</h2>
+                        <p>Monitor all campus rover activities.</p>
                     </div>
 
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search rover or zone..."
-                        onkeyup="searchRovers()"
-                    >
-
+                    <span class="live-badge">● LIVE MONITORING</span>
                 </div>
 
+                <div class="fleet-box">
 
-                <!-- TABLE -->
-                <div class="table-container">
+                    <div class="fleet-title">
+                        <div>
+                            <h3>Fleet Management</h3>
+                            <p>Campus rover information</p>
+                        </div>
 
-                    <table id="roverTable">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search rover or zone..."
+                            onkeyup="searchRovers()"
+                        >
+                    </div>
 
-                        <thead>
-                            <tr>
-                                <th>Rover ID</th>
-                                <th>Zone</th>
-                                <th>Status</th>
-                                <th>Battery</th>
-                                <th>Temperature</th>
-                                <th>Sonar Distance</th>
-                                <th>Speed</th>
-                            </tr>
-                        </thead>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rover ID</th>
+                                    <th>Zone</th>
+                                    <th>Status</th>
+                                    <th>Battery</th>
+                                    <th>Temperature</th>
+                                    <th>Sonar Distance</th>
+                                    <th>Speed</th>
+                                </tr>
+                            </thead>
 
-                        <tbody id="roverData">
-                            <!-- Rover information can be added here -->
-                        </tbody>
-
-                    </table>
+                            <tbody id="fleet-body">
+                                <!-- JavaScript displays rover data here -->
+                            </tbody>
+                        </table>
+                    </div>
 
                 </div>
+            </section>
 
-            </div>
+            <!-- TELEMETRY -->
+            <section class="extra-section" id="telemetry">
+                <h2>Telemetry</h2>
+                <p>Real-time rover monitoring information is displayed in the fleet table.</p>
+            </section>
 
-        </section>
+            <!-- ALERTS -->
+            <section class="extra-section" id="alerts">
+                <h2>Alerts</h2>
+                <p id="alertMessage">No active alerts. All systems operational.</p>
+            </section>
 
-    </main>
+        </main>
 
+        <footer>
+            NETRA ROBOT CONTROL SYSTEM | CAMPUS ROVER MANAGEMENT
+        </footer>
+
+    </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>

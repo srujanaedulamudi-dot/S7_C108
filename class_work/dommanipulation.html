@@ -1,0 +1,31 @@
+<!DOCTYPE html> <html> <body>   
+    <h2>Smart Parking System</h2>   
+    Vehicle Number: <input id="vehicle">
+    <br><br>   Vehicle Type: <select id="type">     
+        <option value="">Select Type</option>     
+        <option>Car</option>     
+        <option>Bike</option>     
+        <option>Bus</option> 
+</select><br><br>   
+Parking Slot: <input id="slot"><br><br>   
+<button onclick="allocate()">Allocate Slot</button>   
+<h3 id="result"></h3>   
+<script> 
+function allocate() {       
+      var v = document.getElementById("vehicle").value;     
+      var t = document.getElementById("type").value;     
+      var s = document.getElementById("slot").value;       
+      if (v == "" || t == "" || s == "") {         
+        document.getElementById("result").innerHTML =             
+        "Please enter all details!";     
+        }else {         
+            document.getElementById("result").innerHTML =             
+            "Parking Allocated Successfully!<br>" +             
+            "Vehicle Number: " + v + "<br>" +             
+            "Vehicle Type: " + t + "<br>" +             
+            "Parking Slot: " + s;     
+            } 
+            } 
+            </script>   
+            </body> 
+            </html>         

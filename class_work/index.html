@@ -1,38 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
-    <title>Online Food Delivery System</title>
+  <meta charset="UTF-8">
+  <title>Online Food Delivery System</title>
 </head>
-
 <body>
-     <h2>Online Food Delivery System</h2> 
 
-      <button onclick="loadRestaurants()">Load Restaurants</button> 
+  <h2>Online Food Delivery System</h2>
+  <button onclick="loadRestaurants()">Load Restaurants</button>
 
-           <div id="result"></div>
+  <div id="restaurant-list"></div>
 
-            <script> 
-             async function loadRestaurants() { 
-                  try {
-                     let response = await fetch("restaurants.json");
-                     let data = await response.json(); 
-                     let output = "";
-                     
-        data.forEach(function(r) { 
-           output += "<h3>" + r.name + "</h3>"; 
-           output += "Category: " + r.category + "<br>"; 
-           output += "Location: " + r.location + "<br><br>"; 
-        });
-        
-          document.getElementById("result").innerHTML = output; 
+  <script>
+    const restaurants = [
+      { name: "Spice Garden", category: "South Indian", location: "Vijayawada" },
+      { name: "Food Palace", category: "North Indian", location: "Hyderabad" },
+      { name: "Pizza Corner", category: "Fast Food", location: "Coimbatore" },
+      { name: "Tasty Bites", category: "Chinese", location: "Chennai" },
+      { name: "Green Leaf", category: "Vegetarian", location: "Madurai" }
+    ];
+
+    function loadRestaurants() {
+      const container = document.getElementById("restaurant-list");
+      container.innerHTML = "";
+
+      restaurants.forEach(item => {
+        container.innerHTML += `
+          <h3>${item.name}</h3>
+          <p>
+            Category: ${item.category}<br>
+            Location: ${item.location}
+          </p>
+          <br>
+        `;
+      });
     }
-      catch(error) {
-         document.getElementById("result").innerHTML = 
-           "Error loading restaurant details"; 
-      }
-    }
-    </script> 
-    
+  </script>
+
 </body>
 </html>

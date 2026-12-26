@@ -1,285 +1,237 @@
 
-/* GENERAL RESET */
+/* GENERAL SETTINGS */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #081222;
-    color: #f1f5fc;
+    background: #07111f;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
 
-
-/* NAVBAR */
-.navbar {
-    width: 100%;
-    height: 100px;
-    background-color: #112137;
-    border-bottom: 1px solid #263c58;
-
-    display: flex;
-    align-items: center;
-    padding: 0 32px 0 54px;
-    gap: 22px;
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+    min-height: 100vh;
+    border-left: 1px solid #26364a;
+    border-right: 1px solid #26364a;
 }
 
-
-/* LOGO SECTION */
-.logo-section {
+/* HEADER */
+.topbar {
+    min-height: 120px;
+    background: #112137;
+    border-bottom: 1px solid #26364a;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding: 20px 35px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 45px;
+    background: #287de5;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-size: 43px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #9bb2ce;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: #d2deed;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #4b9bff;
+}
+
+.system {
+    color: #54d6ad;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #45d6aa;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+#clock {
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.dispatch {
+    background: #287de5;
+    border: none;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dispatch:hover {
+    background: #1765c4;
+}
+
+/* MAIN CONTENT */
+main {
+    padding: 30px 45px;
+}
+
+/* SUMMARY CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 200px);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.card {
+    height: 132px;
+    background: #152740;
+    border: 1px solid #304763;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
 }
 
-.small-logo {
-    font-size: 17px;
-    font-weight: bold;
-    color: #dce9fa;
-    margin-right: 0;
-}
-
-.logo-box {
-    width: 51px;
-    height: 54px;
-    background-color: #287de5;
-    border-radius: 11px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 25px;
-    font-weight: bold;
-    color: white;
-}
-
-.logo-text h1 {
-    font-size: 33px;
-    letter-spacing: 4px;
-    color: #4294f5;
-}
-
-.logo-text p {
+.card h4 {
     font-size: 9px;
-    color: #a4b6cc;
-    margin-top: 1px;
+    letter-spacing: 1.5px;
+    color: #9eb3cf;
 }
 
+.card h2 {
+    color: #5da3ff;
+    font-size: 25px;
+}
 
-/* NAVIGATION */
-.navigation {
+.card p {
+    color: #a9bad0;
+    font-size: 10px;
+}
+
+/* FLEET HEADING */
+.fleet-heading {
     display: flex;
-    gap: 24px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.navigation a {
-    color: #b7c5d8;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.navigation a:hover {
-    color: #4294f5;
-}
-
-
-/* SYSTEM STATUS */
-.system-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    color: #22c99b;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.status-dot,
-.live-dot {
-    width: 10px;
-    height: 10px;
-    background-color: #27d5a1;
-    border-radius: 50%;
-}
-
-.clock {
-    color: #e1e9f5;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-    margin: 0 12px 0 0;
-}
-
-
-/* DISPATCH BUTTON */
-.dispatch-btn {
-    background-color: #287de5;
-    color: white;
-
-    border: none;
-    border-radius: 9px;
-
-    padding: 14px 23px;
-    font-size: 13px;
-    font-weight: bold;
-
-    cursor: pointer;
-    transition: 0.3s;
-    white-space: nowrap;
-}
-
-.dispatch-btn:hover {
-    background-color: #1768c9;
-    transform: translateY(-2px);
-}
-
-
-/* MAIN CONTAINER */
-.container {
-    padding: 36px 4.8%;
-}
-
-
-/* ROVER CARD */
-.rover-card {
-    width: 313px;
-    height: 142px;
-
-    background-color: #15273f;
-    border: 1px solid #29415f;
-    border-radius: 13px;
-
-    padding: 28px 23px;
-}
-
-.rover-card h4 {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #91a9c8;
-    margin-bottom: 15px;
-}
-
-.rover-card h2 {
-    font-size: 30px;
-    color: #4294f5;
-    margin-bottom: 7px;
-}
-
-.rover-card p {
-    font-size: 13px;
-    color: #a5b8d1;
-}
-
-
-/* FLEET OVERVIEW */
-.overview {
-    margin-top: 31px;
-}
-
-.overview-heading {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    align-items: center;
+    margin: 25px 0 18px;
+    padding: 0 45px;
 }
 
-.overview-heading h2 {
-    font-size: 27px;
-    font-weight: bold;
+.fleet-heading h2 {
+    font-size: 21px;
     margin-bottom: 8px;
 }
 
-.overview-heading p {
-    font-size: 16px;
-    color: #9eb3ce;
+.fleet-heading p {
+    color: #9eb3cf;
+    font-size: 14px;
 }
 
-
-/* LIVE MONITORING BADGE */
 .live-badge {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-
-    background-color: #103d37;
-    color: #26d2a1;
-
-    padding: 10px 15px;
-    border-radius: 30px;
-
-    font-size: 11px;
-    font-weight: bold;
+    background: #103e35;
+    color: #52d5ac;
+    padding: 12px 15px;
+    border-radius: 25px;
+    font-size: 10px;
 }
 
-.live-dot {
-    width: 6px;
-    height: 6px;
+/* FLEET BOX */
+.fleet-box {
+    background: #152740;
+    border: 1px solid #304763;
+    border-radius: 12px;
+    padding: 20px 18px;
 }
 
-
-/* FLEET MANAGEMENT CARD */
-.fleet-card {
-    width: 100%;
-    min-height: 155px;
-
-    background-color: #15273f;
-    border: 1px solid #29415f;
-    border-radius: 13px;
-
-    padding: 25px 23px 23px;
-}
-
-
-/* FLEET HEADER */
-.fleet-header {
+.fleet-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 27px;
+    margin-bottom: 25px;
+    gap: 15px;
 }
 
-.fleet-header h3 {
-    font-size: 17px;
-    margin-bottom: 7px;
+.fleet-title h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
 }
 
-.fleet-header p {
-    font-size: 13px;
-    color: #9eb3ce;
+.fleet-title p {
+    font-size: 10px;
+    color: #9eb3cf;
 }
 
-
-/* SEARCH BOX */
-.fleet-header input {
-    width: 202px;
-    height: 39px;
-
-    background-color: #0b182a;
-    border: 1px solid #30445f;
-    border-radius: 8px;
-
-    padding: 0 12px;
+#searchInput {
+    background: #091522;
     color: white;
-    font-size: 13px;
-
+    border: 2px solid #b5c6dc;
+    border-radius: 8px;
+    padding: 9px;
+    width: 165px;
     outline: none;
+    font-size: 11px;
 }
 
-.fleet-header input::placeholder {
-    color: #728198;
+#searchInput:focus {
+    border-color: #4295ff;
 }
 
-.fleet-header input:focus {
-    border-color: #398df0;
+#searchInput::placeholder {
+    color: #a9b5c6;
 }
-
 
 /* TABLE */
 .table-container {
@@ -291,103 +243,112 @@ table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
+    min-width: 650px;
 }
 
-thead th {
-    color: #8fa8c9;
-    font-size: 11px;
+thead {
+    color: #a9bad0;
+    font-size: 9px;
     letter-spacing: 1px;
+}
+
+th {
+    padding: 16px 10px;
+    font-weight: normal;
+}
+
+td {
+    padding: 18px 10px;
+    font-size: 10px;
+    border-bottom: 1px solid #354961;
+}
+
+tbody tr {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+tbody tr:hover,
+tbody tr.selected {
+    background: #24527a;
+    outline: 1px solid #398ce9;
+}
+
+.status {
+    color: #4bd6aa;
     font-weight: bold;
-
-    padding: 10px 12px 14px;
-    border-bottom: 1px solid #30445f;
-    white-space: nowrap;
 }
 
-tbody td {
-    color: #c1d0e3;
-    font-size: 13px;
-    padding: 14px 12px;
-    border-bottom: 1px solid #263c58;
+.battery-low {
+    color: #ffbd69;
 }
 
+/* EXTRA SECTIONS */
+.extra-section {
+    margin-top: 35px;
+    padding: 22px;
+    background: #152740;
+    border: 1px solid #304763;
+    border-radius: 10px;
+}
+
+.extra-section h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.extra-section p {
+    font-size: 12px;
+    color: #a9bad0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #7189a6;
+    font-size: 10px;
+}
 
 /* RESPONSIVE DESIGN */
-@media screen and (max-width: 900px) {
-
-    .navbar {
-        height: auto;
-        padding: 18px;
-        flex-wrap: wrap;
-    }
-
-    .navigation {
-        order: 3;
-        width: 100%;
+@media (max-width: 850px) {
+    .topbar {
         justify-content: center;
-        margin: 12px 0;
     }
 
-    .system-status {
-        margin-left: auto;
+    main {
+        padding: 25px 15px;
     }
 
-    .container {
-        padding: 25px 4%;
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    .fleet-heading {
+        padding: 0 10px;
+    }
 }
 
-@media screen and (max-width: 600px) {
-
-    .logo-text h1 {
-        font-size: 25px;
+@media (max-width: 550px) {
+    .cards {
+        grid-template-columns: 1fr;
     }
 
-    .logo-box {
-        width: 43px;
-        height: 45px;
-    }
-
-    .clock {
-        display: none;
-    }
-
-    .dispatch-btn {
-        padding: 11px 13px;
-        font-size: 11px;
-    }
-
-    .navigation {
-        gap: 15px;
-    }
-
-    .navigation a {
-        font-size: 12px;
-    }
-
-    .rover-card {
+    .card {
         width: 100%;
     }
 
-    .overview-heading {
-        align-items: flex-start;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .overview-heading h2 {
-        font-size: 23px;
-    }
-
-    .fleet-header {
-        align-items: flex-start;
+    .fleet-heading,
+    .fleet-title {
         flex-direction: column;
-        gap: 15px;
+        align-items: flex-start;
     }
 
-    .fleet-header input {
+    #searchInput {
         width: 100%;
     }
 
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
