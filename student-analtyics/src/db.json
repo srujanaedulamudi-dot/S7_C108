@@ -1,0 +1,17 @@
+
+{
+  "students": [
+    {"id":1,"name":"Rahul Kumar","regNo":"230001","department":"CSE","semester":1,"marks":88,"status":"Pass"},
+    {"id":2,"name":"Priya Sharma","regNo":"230002","department":"ECE","semester":1,"marks":76,"status":"Pass"},
+    {"id":3,"name":"Arjun Reddy","regNo":"230003","department":"IT","semester":1,"marks":35,"status":"Fail"},
+    {"id":4,"name":"Sneha Patel","regNo":"230004","department":"CSE","semester":2,"marks":95,"status":"Pass"},
+    {"id":5,"name":"Kiran Kumar","regNo":"230005","department":"ECE","semester":2,"marks":42,"status":"Fail"},
+    {"id":6,"name":"Ananya Rao","regNo":"230006","department":"IT","semester":2,"marks":82,"status":"Pass"},
+    {"id":7,"name":"Vikram Singh","regNo":"230007","department":"CSE","semester":3,"marks":78,"status":"Pass"},
+    {"id":8,"name":"Meena Devi","regNo":"230008","department":"ECE","semester":3,"marks":91,"status":"Pass"},
+    {"id":9,"name":"Rohit Verma","regNo":"230009","department":"IT","semester":3,"marks":28,"status":"Fail"},
+    {"id":10,"name":"Divya Reddy","regNo":"230010","department":"CSE","semester":4,"marks":86,"status":"Pass"},
+    {"id":11,"name":"Akhil Kumar","regNo":"230011","department":"ECE","semester":4,"marks":38,"status":"Fail"},
+    {"id":12,"name":"Pooja Sharma","regNo":"230012","department":"IT","semester":4,"marks":89,"status":"Pass"}
+  ]
+}
